@@ -1,0 +1,11 @@
+env:
+  dev:
+  - ilb-gateway: dev/ilb-gateway-dev
+    host: ilb-gateway-dev.dev.example.com
+  - gclb-gateway: dev/gclb-gateway-dev
+    host: gclb-gateway-dev.dev.example.com
+  int:
+  - ilb-gateway: int/ilb-gateway-int
+    host: ilb-gateway-int.int.example.com
+  - gclb-gateway: int/gclb-gateway-int
+    host: gclb-gateway-int.int.example.com
