@@ -1,0 +1,24 @@
+{{- $vals := .Values.egress -}}
+{{- if $vals.entries }}
+{{- range $idx, $entry := $vals.entries }}
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: istio-egress-{{ $entry.namespace | replace "/" "-" }}-{{ $entry.nameSuffix }}-se
+  namespace: {{ $vals.targetNamespace }}
+  labels:
+    {{- include "egress.labels" . | nindent 4 }}
+    istio-egress.source-namespace: "{{ $entry.namespace }}"
+    istio-egress.entry: "{{ $entry.nameSuffix }}"
+spec:
+  hosts:
+  - "{{ $entry.host }}"
+  ports:
+  - number: {{ $entry.port }}
+    name: {{ lower (printf "%s-%d" $entry.protocol $entry.port) }}
+    protocol: {{ $entry.protocol }}
+  location: MESH_EXTERNAL
+  resolution: DNS
+---
+{{- end }}
+{{- end }}

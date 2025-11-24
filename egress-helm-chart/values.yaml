@@ -1,0 +1,17 @@
+# Values for istio-egress-chart
+egress:
+  # Namespace where generated Istio resources will be created
+  targetNamespace: istio-egress
+
+  # A list of egress entries to create. Each entry should set:
+  # - nameSuffix: short identifier to make names unique (e.g. team-a-api)
+  # - namespace: originating namespace for source restrictions (used in labels & authz)
+  # - host: external host (FQDN) to reach
+  # - port: destination port number
+  # - protocol: TCP, TLS, HTTP, HTTPS (used for ServiceEntry port protocol)
+  # - mode: tcp|tls|mtls  (mtls will create ISTIO_MUTUAL DestinationRule tls)
+  entries: []
+
+  # Common labels applied to all generated resources
+  commonLabels:
+    app.kubernetes.io/managed-by: "istio-egress-chart"

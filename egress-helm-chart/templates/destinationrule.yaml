@@ -1,0 +1,27 @@
+{{- $vals := .Values.egress -}}
+{{- if $vals.entries }}
+{{- range $idx, $entry := $vals.entries }}
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: istio-egress-{{ $entry.namespace | replace "/" "-" }}-{{ $entry.nameSuffix }}-dr
+  namespace: {{ $vals.targetNamespace }}
+  labels:
+    {{- include "egress.labels" . | nindent 4 }}
+    istio-egress.source-namespace: "{{ $entry.namespace }}"
+    istio-egress.entry: "{{ $entry.nameSuffix }}"
+spec:
+  host: "{{ $entry.host }}"
+  trafficPolicy:
+    {{- if and $entry.mode (eq $entry.mode "mtls") }}
+    tls:
+      mode: ISTIO_MUTUAL
+    {{- else if and $entry.mode (eq $entry.mode "tls") }}
+    tls:
+      mode: SIMPLE
+    {{- else }}
+    {} # no tls configuration
+    {{- end }}
+---
+{{- end }}
+{{- end }}

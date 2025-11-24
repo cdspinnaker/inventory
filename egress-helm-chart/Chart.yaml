@@ -1,0 +1,6 @@
+apiVersion: v2
+name: istio-egress-chart
+description: Helm chart to create ServiceEntry, DestinationRule and AuthorizationPolicy for istio-egress namespace
+type: application
+version: 0.1.0
+appVersion: "1.0"

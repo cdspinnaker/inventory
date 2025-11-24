@@ -1,0 +1,25 @@
+{{- $vals := .Values.egress -}}
+{{- if $vals.entries }}
+{{- range $idx, $entry := $vals.entries }}
+apiVersion: security.istio.io/v1beta1
+kind: AuthorizationPolicy
+metadata:
+  name: istio-egress-{{ $entry.namespace | replace "/" "-" }}-{{ $entry.nameSuffix }}-authz
+  namespace: {{ $vals.targetNamespace }}
+  labels:
+    {{- include "egress.labels" . | nindent 4 }}
+    istio-egress.source-namespace: "{{ $entry.namespace }}"
+    istio-egress.entry: "{{ $entry.nameSuffix }}"
+spec:
+  # Restrict use of this egress to callers from the configured source namespace
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        namespaces: [ "{{ $entry.namespace }}" ]
+    to:
+    - operation:
+        ports: [ "{{ $entry.port }}" ]
+---
+{{- end }}
+{{- end }}
