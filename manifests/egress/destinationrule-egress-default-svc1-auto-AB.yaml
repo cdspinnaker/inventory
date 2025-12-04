@@ -1,0 +1,16 @@
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: egress-default-svc1-auto-AB
+  namespace: test
+  labels:
+    managed-by: mcp-automation
+    source-file: egress-helm-chart/templates/destinationrule.yaml
+    source-namespace: default
+    agent: istio_modeling_agent
+    env: dev
+spec:
+  host: "service1.external.svc"
+  trafficPolicy:
+    tls:
+      mode: ISTIO_MUTUAL

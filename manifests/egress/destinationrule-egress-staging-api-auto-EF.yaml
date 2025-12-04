@@ -1,0 +1,14 @@
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: egress-staging-api-auto-EF
+  namespace: test
+  labels:
+    managed-by: mcp-automation
+    source-file: egress-helm-chart/templates/destinationrule.yaml
+    source-namespace: staging
+    agent: istio_modeling_agent
+    env: dev
+spec:
+  host: "api.staging.external.svc"
+  trafficPolicy: {}
